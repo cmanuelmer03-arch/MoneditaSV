@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="es"><head>
+<script src="js/guard.js"></script>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Reportes - MoneditaSV</title>
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=Plus+Jakarta+Sans:wght@600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script src="js/tailwind.config.js"></script>
+
+<link rel="stylesheet" href="css/base.css">
+<link rel="stylesheet" href="css/components.css">
+<link rel="stylesheet" href="css/pages.css">
+</head>
+<body class="bg-background text-on-background min-h-screen font-body-md antialiased">
+<aside class="fixed z-30 bottom-0 inset-x-0 md:top-0 md:right-auto md:w-60 bg-surface-container border-t md:border-t-0 md:border-r border-outline-variant md:flex md:flex-col md:p-3" style="padding-bottom:env(safe-area-inset-bottom)">
+<p class="hidden md:block p-3 text-xl font-bold text-primary"><span class="material-symbols-outlined text-primary align-middle mr-2" aria-hidden="true">account_balance_wallet</span>MoneditaSV</p>
+<nav aria-label="Principal" class="grid grid-cols-6 md:flex md:flex-col gap-1"><a href="index.html" class="flex flex-col md:flex-row items-center gap-1 md:gap-3 p-2 md:px-4 md:py-3 rounded-lg min-w-0 text-on-surface-variant hover:bg-surface-container-high"><span class="material-symbols-outlined">home</span><span class="text-[10px] md:text-sm truncate max-w-full">Inicio</span></a><a href="movimientos.html" class="flex flex-col md:flex-row items-center gap-1 md:gap-3 p-2 md:px-4 md:py-3 rounded-lg min-w-0 text-on-surface-variant hover:bg-surface-container-high"><span class="material-symbols-outlined">receipt_long</span><span class="text-[10px] md:text-sm truncate max-w-full">Movimientos</span></a><a href="presupuestos.html" class="flex flex-col md:flex-row items-center gap-1 md:gap-3 p-2 md:px-4 md:py-3 rounded-lg min-w-0 text-on-surface-variant hover:bg-surface-container-high"><span class="material-symbols-outlined">pie_chart</span><span class="text-[10px] md:text-sm truncate max-w-full">Presupuestos</span></a><a href="ahorro.html" class="flex flex-col md:flex-row items-center gap-1 md:gap-3 p-2 md:px-4 md:py-3 rounded-lg min-w-0 text-on-surface-variant hover:bg-surface-container-high"><span class="material-symbols-outlined">savings</span><span class="text-[10px] md:text-sm truncate max-w-full">Ahorro</span></a><a href="gastos-hormiga.html" class="flex flex-col md:flex-row items-center gap-1 md:gap-3 p-2 md:px-4 md:py-3 rounded-lg min-w-0 text-on-surface-variant hover:bg-surface-container-high"><span class="material-symbols-outlined">pest_control</span><span class="text-[10px] md:text-sm truncate max-w-full">Hormiga</span></a><a href="reportes.html" aria-current=page class="flex flex-col md:flex-row items-center gap-1 md:gap-3 p-2 md:px-4 md:py-3 rounded-lg min-w-0 bg-primary-container text-on-primary-container"><span class="material-symbols-outlined">bar_chart</span><span class="text-[10px] md:text-sm truncate max-w-full">Reportes</span></a></nav>
+<p class="hidden md:block mt-auto p-3 text-on-surface-variant truncate" data-user></p></aside>
+<div class="md:ml-60 min-w-0">
+<header class="sticky top-0 z-20 bg-surface-container border-b border-outline-variant">
+<div class="max-w-5xl mx-auto px-4 md:px-6 py-3 flex flex-wrap items-center justify-between gap-2">
+<h1 class="font-headline-sm text-headline-sm flex items-center gap-2"><span class="material-symbols-outlined text-primary md:!hidden" aria-hidden="true">account_balance_wallet</span>Reportes</h1>
+<button type="button" id="salir" aria-label="Cerrar sesión" class="order-2 md:order-3 text-on-surface-variant"><span class="material-symbols-outlined">logout</span></button>
+<div class="order-3 md:order-2 md:ml-auto w-full md:w-auto grid grid-cols-3 gap-2">
+<button type="button" id="pdf" class="px-3 py-2 rounded-lg text-sm font-semibold whitespace-nowrap border border-outline-variant text-primary">PDF</button>
+<button type="button" data-nuevo="ingreso" class="px-3 py-2 rounded-lg text-sm font-semibold whitespace-nowrap border border-outline-variant">+ Ingreso</button>
+<button type="button" data-nuevo="gasto" class="px-3 py-2 rounded-lg text-sm font-semibold whitespace-nowrap bg-primary-container text-on-primary-container">+ Gasto</button></div></div></header>
+<main class="max-w-5xl mx-auto w-full p-4 md:p-6 pb-28 md:pb-6 flex flex-col gap-3 min-w-0"></main></div>
+<script src="js/utils.js"></script>
+<script src="js/store.js"></script>
+<script src="js/ui.js"></script>
+<script src="js/pdf.js"></script>
+<script src="js/app.js"></script>
+<script src="js/paginas.js"></script>
+<script src="js/reportes.js"></script>
+</body></html>

@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="es"><head>
+<script src="js/guard.js"></script>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Ahorro - MoneditaSV</title>
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=Plus+Jakarta+Sans:wght@600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script src="js/tailwind.config.js"></script>
+
+<link rel="stylesheet" href="css/base.css">
+<link rel="stylesheet" href="css/components.css">
+<link rel="stylesheet" href="css/pages.css">
+</head>
+<body class="bg-background text-on-background min-h-screen font-body-md antialiased">
+<aside class="fixed z-30 bottom-0 inset-x-0 md:top-0 md:right-auto md:w-60 bg-surface-container border-t md:border-t-0 md:border-r border-outline-variant md:flex md:flex-col md:p-3" style="padding-bottom:env(safe-area-inset-bottom)">
+<p class="hidden md:block p-3 text-xl font-bold text-primary"><span class="material-symbols-outlined text-primary align-middle mr-2" aria-hidden="true">account_balance_wallet</span>MoneditaSV</p>
+<nav aria-label="Principal" class="grid grid-cols-6 md:flex md:flex-col gap-1"><a href="index.html" class="flex flex-col md:flex-row items-center gap-1 md:gap-3 p-2 md:px-4 md:py-3 rounded-lg min-w-0 text-on-surface-variant hover:bg-surface-container-high"><span class="material-symbols-outlined">home</span><span class="text-[10px] md:text-sm truncate max-w-full">Inicio</span></a><a href="movimientos.html" class="flex flex-col md:flex-row items-center gap-1 md:gap-3 p-2 md:px-4 md:py-3 rounded-lg min-w-0 text-on-surface-variant hover:bg-surface-container-high"><span class="material-symbols-outlined">receipt_long</span><span class="text-[10px] md:text-sm truncate max-w-full">Movimientos</span></a><a href="presupuestos.html" class="flex flex-col md:flex-row items-center gap-1 md:gap-3 p-2 md:px-4 md:py-3 rounded-lg min-w-0 text-on-surface-variant hover:bg-surface-container-high"><span class="material-symbols-outlined">pie_chart</span><span class="text-[10px] md:text-sm truncate max-w-full">Presupuestos</span></a><a href="ahorro.html" aria-current=page class="flex flex-col md:flex-row items-center gap-1 md:gap-3 p-2 md:px-4 md:py-3 rounded-lg min-w-0 bg-primary-container text-on-primary-container"><span class="material-symbols-outlined">savings</span><span class="text-[10px] md:text-sm truncate max-w-full">Ahorro</span></a><a href="gastos-hormiga.html" class="flex flex-col md:flex-row items-center gap-1 md:gap-3 p-2 md:px-4 md:py-3 rounded-lg min-w-0 text-on-surface-variant hover:bg-surface-container-high"><span class="material-symbols-outlined">pest_control</span><span class="text-[10px] md:text-sm truncate max-w-full">Hormiga</span></a><a href="reportes.html" class="flex flex-col md:flex-row items-center gap-1 md:gap-3 p-2 md:px-4 md:py-3 rounded-lg min-w-0 text-on-surface-variant hover:bg-surface-container-high"><span class="material-symbols-outlined">bar_chart</span><span class="text-[10px] md:text-sm truncate max-w-full">Reportes</span></a></nav>
+<p class="hidden md:block mt-auto p-3 text-on-surface-variant truncate" data-user></p></aside>
+<div class="md:ml-60 min-w-0">
+<header class="sticky top-0 z-20 bg-surface-container border-b border-outline-variant">
+<div class="max-w-5xl mx-auto px-4 md:px-6 py-3 flex flex-wrap items-center justify-between gap-2">
+<h1 class="font-headline-sm text-headline-sm flex items-center gap-2"><span class="material-symbols-outlined text-primary md:!hidden" aria-hidden="true">account_balance_wallet</span>Ahorro</h1>
+<button type="button" id="salir" aria-label="Cerrar sesión" class="order-2 md:order-3 text-on-surface-variant"><span class="material-symbols-outlined">logout</span></button>
+<div class="order-3 md:order-2 md:ml-auto w-full md:w-auto grid grid-cols-3 gap-2">
+<button type="button" id="pdf" class="px-3 py-2 rounded-lg text-sm font-semibold whitespace-nowrap border border-outline-variant text-primary">PDF</button>
+<button type="button" data-nuevo="ingreso" class="px-3 py-2 rounded-lg text-sm font-semibold whitespace-nowrap border border-outline-variant">+ Ingreso</button>
+<button type="button" data-nuevo="gasto" class="px-3 py-2 rounded-lg text-sm font-semibold whitespace-nowrap bg-primary-container text-on-primary-container">+ Gasto</button></div></div></header>
+<main class="flex-1 max-w-6xl w-full mx-auto px-8 py-8 flex flex-col gap-8 pb-28 md:pb-6 min-w-0">
+<!-- Section Header -->
+<div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+<div>
+<h1 class="font-headline-lg text-headline-lg text-on-surface">Ahorro</h1>
+<p class="font-body-md text-body-md text-on-surface-variant mt-1">Organiza tus metas financieras y sigue tu progreso semanal.</p>
+</div>
+<button class="h-12 px-5 rounded-lg bg-primary-container text-on-primary-container font-label-lg text-label-lg font-semibold inline-flex items-center justify-center gap-2 hover:brightness-110 active:scale-95 transition-all duration-150" type="button">
+          + Crear nueva meta
+        </button>
+</div>
+<!-- Top Summary Card: Total ahorrado -->
+<section class="rounded-xl bg-surface-container border border-outline-variant p-6 flex flex-col md:flex-row md:items-center justify-between gap-6">
+<div class="flex flex-col gap-2">
+<span class="font-label-lg text-label-lg text-on-surface-variant">Total ahorrado</span>
+<div class="flex flex-wrap items-baseline gap-4">
+<span class="font-headline-lg text-headline-lg text-on-surface tabular-nums">$1,450.00</span>
+<span class="inline-flex items-center gap-1 px-3 py-1 rounded-full bg-primary-container/15 border border-primary-container/30 text-primary font-label-md text-label-md tabular-nums">
+              +$120 este mes
+            </span>
+</div>
+</div>
+<div class="flex items-center gap-6 pt-4 md:pt-0 border-t md:border-t-0 md:border-l border-outline-variant md:pl-8">
+<div class="flex flex-col gap-1">
+<span class="font-label-md text-label-md text-on-surface-variant">Metas activas</span>
+<span class="font-title-lg text-title-lg text-on-surface tabular-nums">2 metas</span>
+</div>
+<div class="flex flex-col gap-1">
+<span class="font-label-md text-label-md text-on-surface-variant">Aporte semanal</span>
+<span class="font-title-lg text-title-lg text-primary tabular-nums">$100.00</span>
+</div>
+</div>
+</section>
+<!-- 2-Column Grid of Goal Cards -->
+<section class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+<!-- Goal Card 1: Fondo de emergencia -->
+<article class="rounded-xl bg-surface-container border border-outline-variant p-6 flex flex-col justify-between gap-6">
+<div class="flex flex-col gap-5">
+<!-- Card Header -->
+<div class="flex items-start justify-between gap-4">
+<div class="flex items-center gap-3.5">
+<div class="w-11 h-11 rounded-xl bg-primary-container/15 border border-primary-container/30 flex items-center justify-center text-primary">
+<span class="material-symbols-outlined">shield</span>
+</div>
+<div>
+<h2 class="font-headline-sm text-headline-sm text-on-surface">Fondo de emergencia</h2>
+<p class="font-body-sm text-body-sm text-on-surface-variant mt-0.5">Meta prioritaria · 15 Dic</p>
+</div>
+</div>
+<span class="font-title-lg text-title-lg text-primary tabular-nums">70%</span>
+</div>
+<!-- Progress Bar -->
+<div class="flex flex-col gap-2.5">
+<div class="w-full h-2.5 rounded-full bg-surface-container-highest overflow-hidden">
+<div class="h-full rounded-full bg-primary-container transition-all duration-300" style="width: 70%;"></div>
+</div>
+<div class="flex items-center justify-between font-body-md text-body-md">
+<span class="text-on-surface font-medium tabular-nums">$350 <span class="text-on-surface-variant font-normal">/ $500</span></span>
+<span class="text-on-surface-variant tabular-nums">Faltan $150</span>
+</div>
+</div>
+<!-- Auto-calculation Callout -->
+<div class="px-4 py-3 rounded-lg bg-surface-container-low border border-outline-variant flex items-center gap-2.5">
+<span class="material-symbols-outlined text-primary text-title-md">auto_awesome</span>
+<span class="font-body-md text-body-md text-on-surface">Necesitas guardar <strong class="text-primary font-semibold tabular-nums">$25/semana</strong></span>
+</div>
+</div>
+<!-- Action Button -->
+<button class="w-full h-12 rounded-lg bg-primary-container text-on-primary-container font-label-lg text-label-lg font-semibold hover:brightness-110 active:scale-95 transition-all duration-150" type="button">
+            + Aportar
+          </button>
+</article>
+<!-- Goal Card 2: Viaje de fin de año -->
+<article class="rounded-xl bg-surface-container border border-outline-variant p-6 flex flex-col justify-between gap-6">
+<div class="flex flex-col gap-5">
+<!-- Card Header -->
+<div class="flex items-start justify-between gap-4">
+<div class="flex items-center gap-3.5">
+<div class="w-11 h-11 rounded-xl bg-surface-container-high border border-outline-variant flex items-center justify-center text-on-surface">
+<span class="material-symbols-outlined">flight_takeoff</span>
+</div>
+<div>
+<h2 class="font-headline-sm text-headline-sm text-on-surface">Viaje de fin de año</h2>
+<p class="font-body-sm text-body-sm text-on-surface-variant mt-0.5 tabular-nums">$75/semana</p>
+</div>
+</div>
+<span class="font-title-lg text-title-lg text-primary tabular-nums">55%</span>
+</div>
+<!-- Progress Bar -->
+<div class="flex flex-col gap-2.5">
+<div class="w-full h-2.5 rounded-full bg-surface-container-highest overflow-hidden">
+<div class="h-full rounded-full bg-primary-container transition-all duration-300" style="width: 55%;"></div>
+</div>
+<div class="flex items-center justify-between font-body-md text-body-md">
+<span class="text-on-surface font-medium tabular-nums">$1,100 <span class="text-on-surface-variant font-normal">/ $2,000</span></span>
+<span class="text-on-surface-variant tabular-nums">Faltan $900</span>
+</div>
+</div>
+</div>
+<!-- Action Button -->
+<button class="w-full h-12 rounded-lg bg-surface-container-high border border-outline-variant text-on-surface font-label-lg text-label-lg font-semibold hover:bg-surface-container-highest active:scale-95 transition-all duration-150" type="button">
+            + Aportar
+          </button>
+</article>
+</section>
+</main></div>
+<script src="js/utils.js"></script>
+<script src="js/store.js"></script>
+<script src="js/ui.js"></script>
+<script src="js/pdf.js"></script>
+<script src="js/app.js"></script>
+<script src="js/paginas.js"></script>
+<script src="js/ahorro.js"></script>
+</body></html>

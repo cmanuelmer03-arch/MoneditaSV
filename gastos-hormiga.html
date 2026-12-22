@@ -1,0 +1,218 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="es"><head>
+<script src="js/guard.js"></script>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>MoneditaSV — Gastos hormiga</title>
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=Plus+Jakarta+Sans:wght@600;700;800&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script src="js/tailwind.config.js"></script>
+
+<link rel="stylesheet" href="css/base.css">
+<link rel="stylesheet" href="css/components.css">
+<link rel="stylesheet" href="css/pages.css">
+</head>
+<body class="bg-background text-on-background min-h-screen font-body-md antialiased">
+<aside class="fixed z-30 bottom-0 inset-x-0 md:top-0 md:right-auto md:w-60 bg-surface-container border-t md:border-t-0 md:border-r border-outline-variant md:flex md:flex-col md:p-3" style="padding-bottom:env(safe-area-inset-bottom)">
+<p class="hidden md:block p-3 text-xl font-bold text-primary"><span class="material-symbols-outlined text-primary align-middle mr-2" aria-hidden="true">account_balance_wallet</span>MoneditaSV</p>
+<nav aria-label="Principal" class="grid grid-cols-6 md:flex md:flex-col gap-1"><a href="index.html" class="flex flex-col md:flex-row items-center gap-1 md:gap-3 p-2 md:px-4 md:py-3 rounded-lg min-w-0 text-on-surface-variant hover:bg-surface-container-high"><span class="material-symbols-outlined">home</span><span class="text-[10px] md:text-sm truncate max-w-full">Inicio</span></a><a href="movimientos.html" class="flex flex-col md:flex-row items-center gap-1 md:gap-3 p-2 md:px-4 md:py-3 rounded-lg min-w-0 text-on-surface-variant hover:bg-surface-container-high"><span class="material-symbols-outlined">receipt_long</span><span class="text-[10px] md:text-sm truncate max-w-full">Movimientos</span></a><a href="presupuestos.html" class="flex flex-col md:flex-row items-center gap-1 md:gap-3 p-2 md:px-4 md:py-3 rounded-lg min-w-0 text-on-surface-variant hover:bg-surface-container-high"><span class="material-symbols-outlined">pie_chart</span><span class="text-[10px] md:text-sm truncate max-w-full">Presupuestos</span></a><a href="ahorro.html" class="flex flex-col md:flex-row items-center gap-1 md:gap-3 p-2 md:px-4 md:py-3 rounded-lg min-w-0 text-on-surface-variant hover:bg-surface-container-high"><span class="material-symbols-outlined">savings</span><span class="text-[10px] md:text-sm truncate max-w-full">Ahorro</span></a><a href="gastos-hormiga.html" aria-current=page class="flex flex-col md:flex-row items-center gap-1 md:gap-3 p-2 md:px-4 md:py-3 rounded-lg min-w-0 bg-primary-container text-on-primary-container"><span class="material-symbols-outlined">pest_control</span><span class="text-[10px] md:text-sm truncate max-w-full">Hormiga</span></a><a href="reportes.html" class="flex flex-col md:flex-row items-center gap-1 md:gap-3 p-2 md:px-4 md:py-3 rounded-lg min-w-0 text-on-surface-variant hover:bg-surface-container-high"><span class="material-symbols-outlined">bar_chart</span><span class="text-[10px] md:text-sm truncate max-w-full">Reportes</span></a></nav>
+<p class="hidden md:block mt-auto p-3 text-on-surface-variant truncate" data-user></p></aside>
+<div class="md:ml-60 min-w-0">
+<header class="sticky top-0 z-20 bg-surface-container border-b border-outline-variant">
+<div class="max-w-5xl mx-auto px-4 md:px-6 py-3 flex flex-wrap items-center justify-between gap-2">
+<h1 class="font-headline-sm text-headline-sm flex items-center gap-2"><span class="material-symbols-outlined text-primary md:!hidden" aria-hidden="true">account_balance_wallet</span>Gastos hormiga</h1>
+<button type="button" id="salir" aria-label="Cerrar sesión" class="order-2 md:order-3 text-on-surface-variant"><span class="material-symbols-outlined">logout</span></button>
+<div class="order-3 md:order-2 md:ml-auto w-full md:w-auto grid grid-cols-3 gap-2">
+<button type="button" id="pdf" class="px-3 py-2 rounded-lg text-sm font-semibold whitespace-nowrap border border-outline-variant text-primary">PDF</button>
+<button type="button" data-nuevo="ingreso" class="px-3 py-2 rounded-lg text-sm font-semibold whitespace-nowrap border border-outline-variant">+ Ingreso</button>
+<button type="button" data-nuevo="gasto" class="px-3 py-2 rounded-lg text-sm font-semibold whitespace-nowrap bg-primary-container text-on-primary-container">+ Gasto</button></div></div></header>
+<main class="flex-1 p-6 lg:p-8 max-w-6xl w-full mx-auto pb-28 md:pb-6 min-w-0">
+<!-- Page Header -->
+<div class="mb-6">
+<h1 class="text-headline-md font-headline-md text-on-surface">Gastos hormiga</h1>
+<p class="text-body-md font-body-md text-on-surface-variant mt-1">Pequeños consumos diarios y su impacto en tu año</p>
+</div>
+<!-- 2-Column Layout -->
+<div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+<!-- Left Column -->
+<div class="lg:col-span-6 flex flex-col gap-6">
+<!-- Resumen mensual Card -->
+<section class="bg-surface-container border border-outline-variant rounded-xl p-6">
+<div class="flex items-center justify-between mb-4">
+<span class="text-label-md font-label-md text-on-surface-variant">Resumen mensual</span>
+<span class="px-2.5 py-1 rounded-full bg-surface-container-high text-label-sm font-label-sm text-secondary">Octubre</span>
+</div>
+<h2 class="text-headline-sm font-headline-sm text-on-surface leading-snug">
+              Tus gastos hormiga suman <span class="text-primary tabular-nums">$145</span> este mes
+            </h2>
+<div class="mt-4 pt-4 border-t border-outline-variant flex items-center justify-between">
+<div class="flex items-center gap-2 text-body-md font-body-md text-on-surface-variant">
+<span class="material-symbols-outlined text-[18px] text-secondary">trending_up</span>
+<span>Proyección anual:</span>
+</div>
+<span class="text-title-md font-title-md text-on-surface tabular-nums">$1,740/año</span>
+</div>
+</section>
+<!-- Frecuencia detectada por hábito Card -->
+<section class="bg-surface-container border border-outline-variant rounded-xl p-6">
+<div class="flex items-center justify-between mb-4">
+<h2 class="text-title-md font-title-md text-on-surface">Frecuencia detectada por hábito</h2>
+<span class="text-label-md font-label-md text-on-surface-variant">3 hábitos</span>
+</div>
+<div class="flex flex-col divide-y divide-outline-variant">
+<!-- Café diario -->
+<div class="py-3.5 first:pt-0 last:pb-0 flex items-center justify-between gap-4">
+<div class="flex items-center gap-3.5">
+<div class="w-10 h-10 rounded-lg bg-surface-container-high flex items-center justify-center text-primary">
+<span class="material-symbols-outlined text-[20px]">coffee</span>
+</div>
+<div>
+<div class="text-title-md font-title-md text-on-surface">Café diario</div>
+<div class="text-body-sm font-body-sm text-on-surface-variant">5x/sem</div>
+</div>
+</div>
+<div class="text-right">
+<div class="text-title-md font-title-md text-on-surface tabular-nums">$60/mes</div>
+</div>
+</div>
+<!-- Delivery -->
+<div class="py-3.5 first:pt-0 last:pb-0 flex items-center justify-between gap-4">
+<div class="flex items-center gap-3.5">
+<div class="w-10 h-10 rounded-lg bg-surface-container-high flex items-center justify-center text-secondary">
+<span class="material-symbols-outlined text-[20px]">delivery_dining</span>
+</div>
+<div>
+<div class="text-title-md font-title-md text-on-surface">Delivery</div>
+<div class="text-body-sm font-body-sm text-on-surface-variant">3x/sem</div>
+</div>
+</div>
+<div class="text-right">
+<div class="text-title-md font-title-md text-on-surface tabular-nums">$144/mes</div>
+</div>
+</div>
+<!-- Snacks -->
+<div class="py-3.5 first:pt-0 last:pb-0 flex items-center justify-between gap-4">
+<div class="flex items-center gap-3.5">
+<div class="w-10 h-10 rounded-lg bg-surface-container-high flex items-center justify-center text-tertiary">
+<span class="material-symbols-outlined text-[20px]">bakery_dining</span>
+</div>
+<div>
+<div class="text-title-md font-title-md text-on-surface">Snacks</div>
+<div class="text-body-sm font-body-sm text-on-surface-variant">4x/sem</div>
+</div>
+</div>
+<div class="text-right">
+<div class="text-title-md font-title-md text-on-surface tabular-nums">$48/mes</div>
+</div>
+</div>
+</div>
+</section>
+</div>
+<!-- Right Column -->
+<div class="lg:col-span-6 flex flex-col gap-6">
+<!-- Simulador de impacto Card -->
+<section class="bg-surface-container border border-outline-variant rounded-xl p-6">
+<div class="flex items-center justify-between mb-2">
+<h2 class="text-title-md font-title-md text-on-surface">Simulador de impacto</h2>
+<span class="material-symbols-outlined text-[20px] text-primary">calculate</span>
+</div>
+<p class="text-body-sm font-body-sm text-on-surface-variant mb-5">
+              Ajusta cuánto quieres reducir tus gastos hormiga y calcula tu ahorro anual.
+            </p>
+<!-- Percentage Selector -->
+<div aria-label="Porcentaje de reducción" class="grid grid-cols-3 gap-2.5 mb-5" role="group">
+<button class="sim-btn h-10 rounded-lg border border-outline-variant bg-surface-container-low text-label-lg font-label-lg text-on-surface-variant hover:bg-surface-container-high transition-all" data-pct="25" type="button">
+                25%
+              </button>
+<button class="sim-btn h-10 rounded-lg border border-primary bg-primary-container/15 text-label-lg font-label-lg text-primary font-semibold transition-all" data-pct="50" type="button">
+                50%
+              </button>
+<button class="sim-btn h-10 rounded-lg border border-outline-variant bg-surface-container-low text-label-lg font-label-lg text-on-surface-variant hover:bg-surface-container-high transition-all" data-pct="75" type="button">
+                75%
+              </button>
+</div>
+<!-- Slider -->
+<div class="mb-5">
+<div class="flex justify-between text-label-md font-label-md text-on-surface-variant mb-2">
+<span>Reducción aplicada</span>
+<span class="text-primary tabular-nums" id="sim-pct-label">50%</span>
+</div>
+<input aria-label="Porcentaje de reducción" class="w-full" id="sim-slider" max="100" min="0" step="5" type="range" value="50"/>
+</div>
+<!-- Result Box -->
+<div class="p-4 rounded-xl bg-surface-container-low border border-outline-variant flex items-center justify-between">
+<div class="flex items-center gap-3">
+<div class="w-10 h-10 rounded-lg bg-primary-container flex items-center justify-center text-on-primary-container">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">savings</span>
+</div>
+<div>
+<div class="text-label-md font-label-md text-on-surface-variant">Impacto estimado</div>
+<div class="text-headline-sm font-headline-sm text-primary tabular-nums" id="sim-result">Ahorras $870 al año</div>
+</div>
+</div>
+</div>
+</section>
+<!-- Reto semanal activo Card -->
+<section class="bg-surface-container border border-outline-variant rounded-xl p-6">
+<div class="flex items-start justify-between gap-4 mb-4">
+<div>
+<span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-primary-container/15 text-primary text-label-sm font-label-sm mb-2">
+<span class="w-1.5 h-1.5 rounded-full bg-primary"></span>
+                  Reto activo
+                </span>
+<h2 class="text-title-md font-title-md text-on-surface">Reto semanal activo: Semana sin delivery</h2>
+</div>
+<span class="text-label-lg font-label-lg text-primary tabular-nums whitespace-nowrap">4/7 días completados</span>
+</div>
+<!-- Progress Bar -->
+<div class="w-full h-2 bg-surface-container-highest rounded-full mb-5 overflow-hidden">
+<div class="h-full bg-primary-container rounded-full" style="width: 57.14%;"></div>
+</div>
+<!-- 7 Days Grid -->
+<div class="grid grid-cols-7 gap-2">
+<div class="flex flex-col items-center justify-center py-2.5 rounded-lg bg-primary-container text-on-primary-container font-bold">
+<span class="text-label-md font-label-md">L</span>
+<span class="material-symbols-outlined text-[16px] mt-0.5" style="font-variation-settings: 'FILL' 1;">check_circle</span>
+</div>
+<div class="flex flex-col items-center justify-center py-2.5 rounded-lg bg-primary-container text-on-primary-container font-bold">
+<span class="text-label-md font-label-md">M</span>
+<span class="material-symbols-outlined text-[16px] mt-0.5" style="font-variation-settings: 'FILL' 1;">check_circle</span>
+</div>
+<div class="flex flex-col items-center justify-center py-2.5 rounded-lg bg-primary-container text-on-primary-container font-bold">
+<span class="text-label-md font-label-md">X</span>
+<span class="material-symbols-outlined text-[16px] mt-0.5" style="font-variation-settings: 'FILL' 1;">check_circle</span>
+</div>
+<div class="flex flex-col items-center justify-center py-2.5 rounded-lg bg-primary-container text-on-primary-container font-bold">
+<span class="text-label-md font-label-md">J</span>
+<span class="material-symbols-outlined text-[16px] mt-0.5" style="font-variation-settings: 'FILL' 1;">check_circle</span>
+</div>
+<div class="flex flex-col items-center justify-center py-2.5 rounded-lg bg-surface-container-high text-on-surface-variant border border-outline-variant">
+<span class="text-label-md font-label-md">V</span>
+<span class="material-symbols-outlined text-[16px] mt-0.5">radio_button_unchecked</span>
+</div>
+<div class="flex flex-col items-center justify-center py-2.5 rounded-lg bg-surface-container-high text-on-surface-variant border border-outline-variant">
+<span class="text-label-md font-label-md">S</span>
+<span class="material-symbols-outlined text-[16px] mt-0.5">radio_button_unchecked</span>
+</div>
+<div class="flex flex-col items-center justify-center py-2.5 rounded-lg bg-surface-container-high text-on-surface-variant border border-outline-variant">
+<span class="text-label-md font-label-md">D</span>
+<span class="material-symbols-outlined text-[16px] mt-0.5">radio_button_unchecked</span>
+</div>
+</div>
+</section>
+</div>
+</div>
+</main></div>
+<script src="js/utils.js"></script>
+<script src="js/store.js"></script>
+<script src="js/ui.js"></script>
+<script src="js/pdf.js"></script>
+<script src="js/app.js"></script>
+<script src="js/paginas.js"></script>
+<script src="js/gastos-hormiga.js"></script>
+</body></html>

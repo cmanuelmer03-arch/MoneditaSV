@@ -1,0 +1,210 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="es"><head>
+<script src="js/guard.js"></script>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>MoneditaSV - Inicio</title>
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&amp;family=Plus+Jakarta+Sans:wght@600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script src="js/tailwind.config.js"></script>
+
+<link rel="stylesheet" href="css/base.css">
+<link rel="stylesheet" href="css/components.css">
+<link rel="stylesheet" href="css/pages.css">
+</head>
+<body class="bg-background text-on-background min-h-screen font-body-md antialiased">
+<aside class="fixed z-30 bottom-0 inset-x-0 md:top-0 md:right-auto md:w-60 bg-surface-container border-t md:border-t-0 md:border-r border-outline-variant md:flex md:flex-col md:p-3" style="padding-bottom:env(safe-area-inset-bottom)">
+<p class="hidden md:block p-3 text-xl font-bold text-primary"><span class="material-symbols-outlined text-primary align-middle mr-2" aria-hidden="true">account_balance_wallet</span>MoneditaSV</p>
+<nav aria-label="Principal" class="grid grid-cols-6 md:flex md:flex-col gap-1"><a href="index.html" aria-current=page class="flex flex-col md:flex-row items-center gap-1 md:gap-3 p-2 md:px-4 md:py-3 rounded-lg min-w-0 bg-primary-container text-on-primary-container"><span class="material-symbols-outlined">home</span><span class="text-[10px] md:text-sm truncate max-w-full">Inicio</span></a><a href="movimientos.html" class="flex flex-col md:flex-row items-center gap-1 md:gap-3 p-2 md:px-4 md:py-3 rounded-lg min-w-0 text-on-surface-variant hover:bg-surface-container-high"><span class="material-symbols-outlined">receipt_long</span><span class="text-[10px] md:text-sm truncate max-w-full">Movimientos</span></a><a href="presupuestos.html" class="flex flex-col md:flex-row items-center gap-1 md:gap-3 p-2 md:px-4 md:py-3 rounded-lg min-w-0 text-on-surface-variant hover:bg-surface-container-high"><span class="material-symbols-outlined">pie_chart</span><span class="text-[10px] md:text-sm truncate max-w-full">Presupuestos</span></a><a href="ahorro.html" class="flex flex-col md:flex-row items-center gap-1 md:gap-3 p-2 md:px-4 md:py-3 rounded-lg min-w-0 text-on-surface-variant hover:bg-surface-container-high"><span class="material-symbols-outlined">savings</span><span class="text-[10px] md:text-sm truncate max-w-full">Ahorro</span></a><a href="gastos-hormiga.html" class="flex flex-col md:flex-row items-center gap-1 md:gap-3 p-2 md:px-4 md:py-3 rounded-lg min-w-0 text-on-surface-variant hover:bg-surface-container-high"><span class="material-symbols-outlined">pest_control</span><span class="text-[10px] md:text-sm truncate max-w-full">Hormiga</span></a><a href="reportes.html" class="flex flex-col md:flex-row items-center gap-1 md:gap-3 p-2 md:px-4 md:py-3 rounded-lg min-w-0 text-on-surface-variant hover:bg-surface-container-high"><span class="material-symbols-outlined">bar_chart</span><span class="text-[10px] md:text-sm truncate max-w-full">Reportes</span></a></nav>
+<p class="hidden md:block mt-auto p-3 text-on-surface-variant truncate" data-user></p></aside>
+<div class="md:ml-60 min-w-0">
+<header class="sticky top-0 z-20 bg-surface-container border-b border-outline-variant">
+<div class="max-w-5xl mx-auto px-4 md:px-6 py-3 flex flex-wrap items-center justify-between gap-2">
+<h1 class="font-headline-sm text-headline-sm flex items-center gap-2"><span class="material-symbols-outlined text-primary md:!hidden" aria-hidden="true">account_balance_wallet</span>Inicio</h1>
+<button type="button" id="salir" aria-label="Cerrar sesión" class="order-2 md:order-3 text-on-surface-variant"><span class="material-symbols-outlined">logout</span></button>
+<div class="order-3 md:order-2 md:ml-auto w-full md:w-auto grid grid-cols-3 gap-2">
+<button type="button" id="pdf" class="px-3 py-2 rounded-lg text-sm font-semibold whitespace-nowrap border border-outline-variant text-primary">PDF</button>
+<button type="button" data-nuevo="ingreso" class="px-3 py-2 rounded-lg text-sm font-semibold whitespace-nowrap border border-outline-variant">+ Ingreso</button>
+<button type="button" data-nuevo="gasto" class="px-3 py-2 rounded-lg text-sm font-semibold whitespace-nowrap bg-primary-container text-on-primary-container">+ Gasto</button></div></div></header>
+<main class="flex-1 p-6 max-w-7xl w-full mx-auto flex flex-col gap-6 pb-28 md:pb-6 min-w-0">
+<!-- Alert Banner -->
+<div class="flex items-center justify-between gap-4 px-4 py-3 rounded-xl bg-secondary-container/15 border border-secondary/40 text-secondary">
+<div class="flex items-center gap-3">
+<span class="material-symbols-outlined text-secondary" style="font-variation-settings: 'FILL' 1;">warning</span>
+<p class="text-body-md font-body-md text-on-surface">
+<span class="font-bold text-secondary">Atención:</span> Llevas el <span class="font-bold text-secondary">82%</span> de tu presupuesto en <span class="font-bold">Comida</span> esta semana.
+          </p>
+</div>
+<a class="text-label-lg font-label-lg text-secondary hover:underline shrink-0" href="#">Revisar presupuesto</a>
+</div>
+<!-- Top Grid: Balance del mes + Ingresos / Gastos -->
+<section class="grid grid-cols-1 lg:grid-cols-12 gap-4">
+<!-- Featured Card: Balance del mes -->
+<div class="lg:col-span-6 bg-surface-container border border-outline-variant rounded-xl p-6 flex flex-col justify-between relative overflow-hidden">
+<div class="flex items-start justify-between">
+<div class="flex flex-col gap-1">
+<span class="text-label-lg font-label-lg text-on-surface-variant">Balance del mes</span>
+<span class="text-headline-lg font-headline-lg text-on-surface tabular-nums mt-1">$1,240.00</span>
+</div>
+<span class="inline-flex items-center gap-1 px-3 py-1 rounded-full bg-primary-container/20 border border-primary/30 text-primary text-label-md font-label-md font-bold">
+<span class="material-symbols-outlined text-[16px]">trending_up</span>
+              +41% ahorro
+            </span>
+</div>
+<div class="mt-8 pt-4 border-t border-outline-variant/60 flex items-center justify-between text-body-sm font-body-sm text-on-surface-variant">
+<span>Disponible respecto a tus ingresos</span>
+<span class="text-primary font-bold tabular-nums">59.0% libre</span>
+</div>
+</div>
+<!-- Ingresos & Gastos Cards -->
+<div class="lg:col-span-6 grid grid-cols-1 sm:grid-cols-2 gap-4">
+<!-- Ingresos -->
+<div class="bg-surface-container border border-outline-variant rounded-xl p-6 flex flex-col justify-between">
+<div class="flex items-center justify-between">
+<span class="text-label-lg font-label-lg text-on-surface-variant">Ingresos</span>
+<div class="w-9 h-9 rounded-lg bg-primary-container/15 flex items-center justify-center text-primary">
+<span class="material-symbols-outlined text-[20px]">arrow_downward</span>
+</div>
+</div>
+<div class="my-3">
+<span class="text-headline-md font-headline-md text-primary tabular-nums">$2,100.00</span>
+</div>
+<div class="flex items-center gap-1.5 text-body-sm font-body-sm text-on-surface-variant">
+<span class="text-primary font-bold">+8.2%</span>
+<span>vs mes anterior</span>
+</div>
+</div>
+<!-- Gastos -->
+<div class="bg-surface-container border border-outline-variant rounded-xl p-6 flex flex-col justify-between">
+<div class="flex items-center justify-between">
+<span class="text-label-lg font-label-lg text-on-surface-variant">Gastos</span>
+<div class="w-9 h-9 rounded-lg bg-tertiary-container/15 flex items-center justify-center text-tertiary">
+<span class="material-symbols-outlined text-[20px]">arrow_upward</span>
+</div>
+</div>
+<div class="my-3">
+<span class="text-headline-md font-headline-md text-on-surface tabular-nums">$860.00</span>
+</div>
+<div class="flex items-center gap-1.5 text-body-sm font-body-sm text-on-surface-variant">
+<span class="text-primary font-bold">-12.4%</span>
+<span>vs mes anterior</span>
+</div>
+</div>
+</div>
+</section>
+<!-- Bottom Grid: Últimos movimientos + Metas de ahorro & Gastos hormiga -->
+<section class="grid grid-cols-1 lg:grid-cols-12 gap-4">
+<!-- Left Column: Últimos movimientos -->
+<div class="lg:col-span-7 bg-surface-container border border-outline-variant rounded-xl p-6 flex flex-col">
+<div class="flex items-center justify-between mb-4">
+<h2 class="text-title-lg font-title-lg text-on-surface">Últimos movimientos</h2>
+<a class="text-label-lg font-label-lg text-primary hover:underline flex items-center gap-1" href="#">
+<span>Ver todos</span>
+<span class="material-symbols-outlined text-[18px]">chevron_right</span>
+</a>
+</div>
+<div class="flex flex-col divide-y divide-outline-variant/60">
+<!-- Row 1 -->
+<div class="py-3.5 flex items-center justify-between gap-4 hover:bg-surface-container-high/50 -mx-2 px-2 rounded-lg transition-colors">
+<div class="flex items-center gap-3.5">
+<div class="w-10 h-10 rounded-lg bg-surface-container-high border border-outline-variant flex items-center justify-center text-secondary">
+<span class="material-symbols-outlined text-[20px]">restaurant</span>
+</div>
+<div class="flex flex-col">
+<span class="text-title-md font-title-md text-on-surface">Almuerzo típico</span>
+<span class="text-body-sm font-body-sm text-on-surface-variant">Comida • Hoy, 12:45 PM</span>
+</div>
+</div>
+<span class="text-title-md font-title-md text-tertiary tabular-nums">-$8.50</span>
+</div>
+<!-- Row 2 -->
+<div class="py-3.5 flex items-center justify-between gap-4 hover:bg-surface-container-high/50 -mx-2 px-2 rounded-lg transition-colors">
+<div class="flex items-center gap-3.5">
+<div class="w-10 h-10 rounded-lg bg-primary-container/15 border border-primary/30 flex items-center justify-center text-primary">
+<span class="material-symbols-outlined text-[20px]">payments</span>
+</div>
+<div class="flex flex-col">
+<span class="text-title-md font-title-md text-on-surface">Pago quincenal</span>
+<span class="text-body-sm font-body-sm text-on-surface-variant">Salario • Ayer, 9:00 AM</span>
+</div>
+</div>
+<span class="text-title-md font-title-md text-primary tabular-nums">+$1,050.00</span>
+</div>
+<!-- Row 3 -->
+<div class="py-3.5 flex items-center justify-between gap-4 hover:bg-surface-container-high/50 -mx-2 px-2 rounded-lg transition-colors">
+<div class="flex items-center gap-3.5">
+<div class="w-10 h-10 rounded-lg bg-surface-container-high border border-outline-variant flex items-center justify-center text-on-surface-variant">
+<span class="material-symbols-outlined text-[20px]">local_gas_station</span>
+</div>
+<div class="flex flex-col">
+<span class="text-title-md font-title-md text-on-surface">Gasolina Súper</span>
+<span class="text-body-sm font-body-sm text-on-surface-variant">Transporte • 14 Oct</span>
+</div>
+</div>
+<span class="text-title-md font-title-md text-tertiary tabular-nums">-$25.00</span>
+</div>
+</div>
+</div>
+<!-- Right Column: Metas de ahorro & Gastos hormiga -->
+<div class="lg:col-span-5 flex flex-col gap-4">
+<!-- Metas de ahorro -->
+<div class="bg-surface-container border border-outline-variant rounded-xl p-6 flex flex-col gap-4">
+<div class="flex items-center justify-between">
+<h2 class="text-title-lg font-title-lg text-on-surface">Metas de ahorro</h2>
+<a class="text-label-md font-label-md text-primary hover:underline" href="#">Ver metas</a>
+</div>
+<div class="flex flex-col gap-3">
+<!-- Goal 1 -->
+<div class="flex flex-col gap-1.5">
+<div class="flex items-center justify-between text-body-md font-body-md">
+<span class="text-on-surface font-medium">Fondo de emergencia</span>
+<span class="text-on-surface-variant tabular-nums">$1,500 / $2,000</span>
+</div>
+<div class="w-full h-2 rounded-full bg-surface-container-highest overflow-hidden">
+<div class="h-full bg-primary-container rounded-full" style="width: 75%;"></div>
+</div>
+</div>
+<!-- Goal 2 -->
+<div class="flex flex-col gap-1.5">
+<div class="flex items-center justify-between text-body-md font-body-md">
+<span class="text-on-surface font-medium">Viaje a la playa</span>
+<span class="text-on-surface-variant tabular-nums">$320 / $500</span>
+</div>
+<div class="w-full h-2 rounded-full bg-surface-container-highest overflow-hidden">
+<div class="h-full bg-primary-container rounded-full" style="width: 64%;"></div>
+</div>
+</div>
+</div>
+</div>
+<!-- Gastos hormiga del mes -->
+<div class="bg-surface-container border border-outline-variant rounded-xl p-6 flex items-center justify-between gap-4">
+<div class="flex items-center gap-3.5">
+<div class="w-11 h-11 rounded-xl bg-secondary-container/15 border border-secondary/30 flex items-center justify-center text-secondary shrink-0">
+<span class="material-symbols-outlined text-[22px]">coffee</span>
+</div>
+<div class="flex flex-col">
+<span class="text-title-md font-title-md text-on-surface">Gastos hormiga del mes</span>
+<span class="text-body-sm font-body-sm text-on-surface-variant">Cafés, snacks y apps</span>
+</div>
+</div>
+<div class="flex flex-col items-end">
+<span class="text-headline-sm font-headline-sm text-secondary tabular-nums">$48.25</span>
+<span class="text-label-sm font-label-sm text-on-surface-variant">14 compras</span>
+</div>
+</div>
+</div>
+</section>
+</main></div>
+<script src="js/utils.js"></script>
+<script src="js/store.js"></script>
+<script src="js/ui.js"></script>
+<script src="js/pdf.js"></script>
+<script src="js/app.js"></script>
+<script src="js/paginas.js"></script>
+<script src="js/inicio.js"></script>
+</body></html>

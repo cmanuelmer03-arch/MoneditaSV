@@ -1,0 +1,12 @@
+<!DOCTYPE html><html class="dark" lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>MoneditaSV · Entrar</title>
+<script src="js/guard.js"></script><script src="https://cdn.tailwindcss.com?plugins=forms"></script><script src="js/tailwind.config.js"></script><link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet"></head>
+<body class="bg-background text-on-background min-h-screen grid place-items-center p-4">
+<form id="f" class="w-full max-w-sm bg-surface-container border border-outline-variant rounded-xl p-6 space-y-3">
+<h1 class="text-2xl font-bold text-primary flex items-center gap-2"><span class="material-symbols-outlined text-primary " aria-hidden="true">account_balance_wallet</span>MoneditaSV</h1>
+<input name="u" type="email" required placeholder="Correo" aria-label="Correo" autocomplete="email" class="w-full rounded-lg bg-surface-container-high border-outline-variant">
+<input name="p" type="password" required minlength="8" placeholder="Contraseña (mín. 8)" aria-label="Contraseña" autocomplete="current-password" class="w-full rounded-lg bg-surface-container-high border-outline-variant">
+<p id="err" role="alert" class="text-error"></p>
+<button value="entrar" class="w-full py-2 rounded-lg bg-primary-container text-on-primary-container font-semibold">Entrar</button>
+<button value="crear" class="w-full py-2 rounded-lg border border-outline-variant">Crear cuenta</button>
+<p class="text-xs text-on-surface-variant">Tu cuenta funciona en todos tus dispositivos.</p>
+</form><script src="js/store.js"></script><script src="js/login.js"></script></body></html>

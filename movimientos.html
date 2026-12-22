@@ -1,0 +1,274 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="es"><head>
+<script src="js/guard.js"></script>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Movimientos - MoneditaSV</title>
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=Plus+Jakarta+Sans:wght@600;700;800&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script src="js/tailwind.config.js"></script>
+
+<link rel="stylesheet" href="css/base.css">
+<link rel="stylesheet" href="css/components.css">
+<link rel="stylesheet" href="css/pages.css">
+</head>
+<body class="bg-background text-on-background min-h-screen font-body-md antialiased">
+<aside class="fixed z-30 bottom-0 inset-x-0 md:top-0 md:right-auto md:w-60 bg-surface-container border-t md:border-t-0 md:border-r border-outline-variant md:flex md:flex-col md:p-3" style="padding-bottom:env(safe-area-inset-bottom)">
+<p class="hidden md:block p-3 text-xl font-bold text-primary"><span class="material-symbols-outlined text-primary align-middle mr-2" aria-hidden="true">account_balance_wallet</span>MoneditaSV</p>
+<nav aria-label="Principal" class="grid grid-cols-6 md:flex md:flex-col gap-1"><a href="index.html" class="flex flex-col md:flex-row items-center gap-1 md:gap-3 p-2 md:px-4 md:py-3 rounded-lg min-w-0 text-on-surface-variant hover:bg-surface-container-high"><span class="material-symbols-outlined">home</span><span class="text-[10px] md:text-sm truncate max-w-full">Inicio</span></a><a href="movimientos.html" aria-current=page class="flex flex-col md:flex-row items-center gap-1 md:gap-3 p-2 md:px-4 md:py-3 rounded-lg min-w-0 bg-primary-container text-on-primary-container"><span class="material-symbols-outlined">receipt_long</span><span class="text-[10px] md:text-sm truncate max-w-full">Movimientos</span></a><a href="presupuestos.html" class="flex flex-col md:flex-row items-center gap-1 md:gap-3 p-2 md:px-4 md:py-3 rounded-lg min-w-0 text-on-surface-variant hover:bg-surface-container-high"><span class="material-symbols-outlined">pie_chart</span><span class="text-[10px] md:text-sm truncate max-w-full">Presupuestos</span></a><a href="ahorro.html" class="flex flex-col md:flex-row items-center gap-1 md:gap-3 p-2 md:px-4 md:py-3 rounded-lg min-w-0 text-on-surface-variant hover:bg-surface-container-high"><span class="material-symbols-outlined">savings</span><span class="text-[10px] md:text-sm truncate max-w-full">Ahorro</span></a><a href="gastos-hormiga.html" class="flex flex-col md:flex-row items-center gap-1 md:gap-3 p-2 md:px-4 md:py-3 rounded-lg min-w-0 text-on-surface-variant hover:bg-surface-container-high"><span class="material-symbols-outlined">pest_control</span><span class="text-[10px] md:text-sm truncate max-w-full">Hormiga</span></a><a href="reportes.html" class="flex flex-col md:flex-row items-center gap-1 md:gap-3 p-2 md:px-4 md:py-3 rounded-lg min-w-0 text-on-surface-variant hover:bg-surface-container-high"><span class="material-symbols-outlined">bar_chart</span><span class="text-[10px] md:text-sm truncate max-w-full">Reportes</span></a></nav>
+<p class="hidden md:block mt-auto p-3 text-on-surface-variant truncate" data-user></p></aside>
+<div class="md:ml-60 min-w-0">
+<header class="sticky top-0 z-20 bg-surface-container border-b border-outline-variant">
+<div class="max-w-5xl mx-auto px-4 md:px-6 py-3 flex flex-wrap items-center justify-between gap-2">
+<h1 class="font-headline-sm text-headline-sm flex items-center gap-2"><span class="material-symbols-outlined text-primary md:!hidden" aria-hidden="true">account_balance_wallet</span>Movimientos</h1>
+<button type="button" id="salir" aria-label="Cerrar sesión" class="order-2 md:order-3 text-on-surface-variant"><span class="material-symbols-outlined">logout</span></button>
+<div class="order-3 md:order-2 md:ml-auto w-full md:w-auto grid grid-cols-3 gap-2">
+<button type="button" id="pdf" class="px-3 py-2 rounded-lg text-sm font-semibold whitespace-nowrap border border-outline-variant text-primary">PDF</button>
+<button type="button" data-nuevo="ingreso" class="px-3 py-2 rounded-lg text-sm font-semibold whitespace-nowrap border border-outline-variant">+ Ingreso</button>
+<button type="button" data-nuevo="gasto" class="px-3 py-2 rounded-lg text-sm font-semibold whitespace-nowrap bg-primary-container text-on-primary-container">+ Gasto</button></div></div></header>
+<main class="max-w-5xl mx-auto w-full p-4 md:p-6 pb-28 md:pb-6 flex flex-col gap-3 min-w-0">
+<!-- Summary Cards (Bento Grid) -->
+<section class="grid grid-cols-1 md:grid-cols-2 gap-4">
+<!-- Total Ingresos -->
+<div class="p-5 rounded-xl bg-surface-container border border-outline-variant flex items-center justify-between">
+<div class="flex flex-col gap-1">
+<span class="text-label-lg font-label-lg text-on-surface-variant">Total ingresos</span>
+<span class="text-headline-lg font-headline-lg text-primary tabular-nums">+$850.00</span>
+<span class="text-body-sm font-body-sm text-on-surface-variant">1 movimiento registrado en octubre</span>
+</div>
+<div class="w-12 h-12 rounded-xl bg-primary-container/15 border border-primary/25 flex items-center justify-center text-primary">
+<span class="material-symbols-outlined text-[26px]">trending_up</span>
+</div>
+</div>
+<!-- Total Gastos -->
+<div class="p-5 rounded-xl bg-surface-container border border-outline-variant flex items-center justify-between">
+<div class="flex flex-col gap-1">
+<span class="text-label-lg font-label-lg text-on-surface-variant">Total gastos</span>
+<span class="text-headline-lg font-headline-lg text-tertiary tabular-nums">-$148.64</span>
+<span class="text-body-sm font-body-sm text-on-surface-variant">7 movimientos registrados en octubre</span>
+</div>
+<div class="w-12 h-12 rounded-xl bg-error-container/25 border border-tertiary/25 flex items-center justify-center text-tertiary">
+<span class="material-symbols-outlined text-[26px]">trending_down</span>
+</div>
+</div>
+</section>
+<!-- Search & Filters Toolbar -->
+<section class="p-4 rounded-xl bg-surface-container border border-outline-variant flex flex-col lg:flex-row lg:items-center justify-between gap-4">
+<!-- Search Input -->
+<div class="relative flex-1 max-w-md">
+<span class="material-symbols-outlined text-[20px] text-on-surface-variant absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none">search</span>
+<input class="w-full h-11 pl-10 pr-4 rounded-lg bg-surface-container-lowest border border-outline-variant text-body-md font-body-md text-on-surface placeholder:text-on-surface-variant/70 focus:outline-none focus:border-primary focus:ring-1 focus:ring-primary transition-colors" id="searchInput" placeholder="Buscar por nota, categoría o etiqueta..." type="text"/>
+</div>
+<!-- Filter Pills + Month Selector -->
+<div class="flex flex-wrap items-center gap-2">
+<div class="flex flex-wrap items-center gap-2" id="filterPills">
+<button class="filter-pill px-3.5 py-1.5 rounded-full text-label-md font-label-md border transition-all duration-150 bg-primary-container/15 text-primary border-primary/40" data-filter="todos" type="button">
+              Todos
+            </button>
+<button class="filter-pill px-3.5 py-1.5 rounded-full text-label-md font-label-md border transition-all duration-150 bg-surface-container-low text-on-surface-variant border-outline-variant hover:bg-surface-container-high hover:text-on-surface" data-filter="gasto" type="button">
+              Gastos
+            </button>
+<button class="filter-pill px-3.5 py-1.5 rounded-full text-label-md font-label-md border transition-all duration-150 bg-surface-container-low text-on-surface-variant border-outline-variant hover:bg-surface-container-high hover:text-on-surface" data-filter="ingreso" type="button">
+              Ingresos
+            </button>
+<button class="filter-pill px-3.5 py-1.5 rounded-full text-label-md font-label-md border transition-all duration-150 bg-surface-container-low text-on-surface-variant border-outline-variant hover:bg-surface-container-high hover:text-on-surface" data-filter="microgasto" type="button">
+              Microgastos
+            </button>
+<button class="filter-pill px-3.5 py-1.5 rounded-full text-label-md font-label-md border transition-all duration-150 bg-surface-container-low text-on-surface-variant border-outline-variant hover:bg-surface-container-high hover:text-on-surface" data-filter="recurrente" type="button">
+              Recurrentes
+            </button>
+</div>
+<div class="h-6 w-px bg-outline-variant mx-1 hidden sm:block"></div>
+<!-- Month Selector -->
+<div class="relative">
+<select aria-label="Seleccionar mes" class="h-9 pl-3 pr-8 rounded-full bg-surface-container-low border border-outline-variant text-label-md font-label-md text-on-surface focus:outline-none focus:border-primary cursor-pointer appearance-none">
+<option selected="" value="2024-10">Octubre 2024</option>
+<option value="2024-09">Septiembre 2024</option>
+<option value="2024-08">Agosto 2024</option>
+</select>
+<span class="material-symbols-outlined text-[16px] text-on-surface-variant absolute right-2.5 top-1/2 -translate-y-1/2 pointer-events-none">expand_more</span>
+</div>
+</div>
+</section>
+<!-- Transactions Table -->
+<section class="rounded-xl bg-surface-container border border-outline-variant overflow-hidden">
+<div class="overflow-x-auto">
+<table class="w-full text-left border-collapse">
+<thead>
+<tr class="border-b border-outline-variant bg-surface-container-low">
+<th class="py-3.5 px-5 text-label-md font-label-md text-on-surface-variant">Fecha</th>
+<th class="py-3.5 px-5 text-label-md font-label-md text-on-surface-variant">Descripción/Nota</th>
+<th class="py-3.5 px-5 text-label-md font-label-md text-on-surface-variant">Categoría</th>
+<th class="py-3.5 px-5 text-label-md font-label-md text-on-surface-variant">Método de pago</th>
+<th class="py-3.5 px-5 text-label-md font-label-md text-on-surface-variant">Etiquetas</th>
+<th class="py-3.5 px-5 text-label-md font-label-md text-on-surface-variant text-right">Monto</th>
+</tr>
+</thead>
+<tbody class="divide-y divide-outline-variant/60" id="transactionsBody">
+<!-- Row 1: Café latte -->
+<tr class="transaction-row hover:bg-surface-container-high/50 transition-colors" data-tags="microgasto" data-type="gasto">
+<td class="py-4 px-5 text-body-md font-body-md text-on-surface-variant whitespace-nowrap">24 Oct 2024</td>
+<td class="py-4 px-5">
+<div class="flex items-center gap-3">
+<div class="w-9 h-9 rounded-lg bg-surface-container-high border border-outline-variant flex items-center justify-center text-secondary shrink-0">
+<span class="material-symbols-outlined text-[18px]">coffee</span>
+</div>
+<span class="text-title-md font-title-md text-on-surface">Café latte</span>
+</div>
+</td>
+<td class="py-4 px-5 text-body-md font-body-md text-on-surface-variant">Cafetería</td>
+<td class="py-4 px-5 text-body-md font-body-md text-on-surface-variant">Efectivo</td>
+<td class="py-4 px-5">
+<span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-label-sm font-label-sm bg-secondary/15 text-secondary border border-secondary/30">
+                    Microgasto
+                  </span>
+</td>
+<td class="py-4 px-5 text-right text-title-md font-title-md text-tertiary tabular-nums whitespace-nowrap">-$3.75</td>
+</tr>
+<!-- Row 2: Uber al centro -->
+<tr class="transaction-row hover:bg-surface-container-high/50 transition-colors" data-tags="microgasto" data-type="gasto">
+<td class="py-4 px-5 text-body-md font-body-md text-on-surface-variant whitespace-nowrap">23 Oct 2024</td>
+<td class="py-4 px-5">
+<div class="flex items-center gap-3">
+<div class="w-9 h-9 rounded-lg bg-surface-container-high border border-outline-variant flex items-center justify-center text-on-surface-variant shrink-0">
+<span class="material-symbols-outlined text-[18px]">directions_car</span>
+</div>
+<span class="text-title-md font-title-md text-on-surface">Uber al centro</span>
+</div>
+</td>
+<td class="py-4 px-5 text-body-md font-body-md text-on-surface-variant">Transporte</td>
+<td class="py-4 px-5 text-body-md font-body-md text-on-surface-variant">Tarjeta débito</td>
+<td class="py-4 px-5">
+<span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-label-sm font-label-sm bg-secondary/15 text-secondary border border-secondary/30">
+                    Microgasto
+                  </span>
+</td>
+<td class="py-4 px-5 text-right text-title-md font-title-md text-tertiary tabular-nums whitespace-nowrap">-$6.50</td>
+</tr>
+<!-- Row 3: Netflix -->
+<tr class="transaction-row hover:bg-surface-container-high/50 transition-colors" data-tags="recurrente" data-type="gasto">
+<td class="py-4 px-5 text-body-md font-body-md text-on-surface-variant whitespace-nowrap">20 Oct 2024</td>
+<td class="py-4 px-5">
+<div class="flex items-center gap-3">
+<div class="w-9 h-9 rounded-lg bg-surface-container-high border border-outline-variant flex items-center justify-center text-tertiary shrink-0">
+<span class="material-symbols-outlined text-[18px]">movie</span>
+</div>
+<span class="text-title-md font-title-md text-on-surface">Netflix</span>
+</div>
+</td>
+<td class="py-4 px-5 text-body-md font-body-md text-on-surface-variant">Suscripciones</td>
+<td class="py-4 px-5 text-body-md font-body-md text-on-surface-variant">Tarjeta crédito</td>
+<td class="py-4 px-5">
+<span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-label-sm font-label-sm bg-surface-container-high text-on-surface-variant border border-outline-variant">
+                    Recurrente
+                  </span>
+</td>
+<td class="py-4 px-5 text-right text-title-md font-title-md text-tertiary tabular-nums whitespace-nowrap">-$10.99</td>
+</tr>
+<!-- Row 4: Supermercado -->
+<tr class="transaction-row hover:bg-surface-container-high/50 transition-colors" data-tags="" data-type="gasto">
+<td class="py-4 px-5 text-body-md font-body-md text-on-surface-variant whitespace-nowrap">18 Oct 2024</td>
+<td class="py-4 px-5">
+<div class="flex items-center gap-3">
+<div class="w-9 h-9 rounded-lg bg-surface-container-high border border-outline-variant flex items-center justify-center text-primary shrink-0">
+<span class="material-symbols-outlined text-[18px]">shopping_cart</span>
+</div>
+<span class="text-title-md font-title-md text-on-surface">Supermercado</span>
+</div>
+</td>
+<td class="py-4 px-5 text-body-md font-body-md text-on-surface-variant">Alimentación</td>
+<td class="py-4 px-5 text-body-md font-body-md text-on-surface-variant">Tarjeta débito</td>
+<td class="py-4 px-5 text-body-sm font-body-sm text-on-surface-variant">—</td>
+<td class="py-4 px-5 text-right text-title-md font-title-md text-tertiary tabular-nums whitespace-nowrap">-$42.80</td>
+</tr>
+<!-- Row 5: Pago quincenal -->
+<tr class="transaction-row hover:bg-surface-container-high/50 transition-colors" data-tags="recurrente" data-type="ingreso">
+<td class="py-4 px-5 text-body-md font-body-md text-on-surface-variant whitespace-nowrap">15 Oct 2024</td>
+<td class="py-4 px-5">
+<div class="flex items-center gap-3">
+<div class="w-9 h-9 rounded-lg bg-primary-container/15 border border-primary/30 flex items-center justify-center text-primary shrink-0">
+<span class="material-symbols-outlined text-[18px]">payments</span>
+</div>
+<span class="text-title-md font-title-md text-on-surface">Pago quincenal</span>
+</div>
+</td>
+<td class="py-4 px-5 text-body-md font-body-md text-on-surface-variant">Salario</td>
+<td class="py-4 px-5 text-body-md font-body-md text-on-surface-variant">Transferencia</td>
+<td class="py-4 px-5">
+<span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-label-sm font-label-sm bg-surface-container-high text-on-surface-variant border border-outline-variant">
+                    Recurrente
+                  </span>
+</td>
+<td class="py-4 px-5 text-right text-title-md font-title-md text-primary tabular-nums whitespace-nowrap">+$850.00</td>
+</tr>
+<!-- Row 6: Almuerzo ejecutivo -->
+<tr class="transaction-row hover:bg-surface-container-high/50 transition-colors" data-tags="" data-type="gasto">
+<td class="py-4 px-5 text-body-md font-body-md text-on-surface-variant whitespace-nowrap">12 Oct 2024</td>
+<td class="py-4 px-5">
+<div class="flex items-center gap-3">
+<div class="w-9 h-9 rounded-lg bg-surface-container-high border border-outline-variant flex items-center justify-center text-on-surface-variant shrink-0">
+<span class="material-symbols-outlined text-[18px]">restaurant</span>
+</div>
+<span class="text-title-md font-title-md text-on-surface">Almuerzo ejecutivo</span>
+</div>
+</td>
+<td class="py-4 px-5 text-body-md font-body-md text-on-surface-variant">Restaurantes</td>
+<td class="py-4 px-5 text-body-md font-body-md text-on-surface-variant">Efectivo</td>
+<td class="py-4 px-5 text-body-sm font-body-sm text-on-surface-variant">—</td>
+<td class="py-4 px-5 text-right text-title-md font-title-md text-tertiary tabular-nums whitespace-nowrap">-$12.50</td>
+</tr>
+<!-- Row 7: Farmacia -->
+<tr class="transaction-row hover:bg-surface-container-high/50 transition-colors" data-tags="" data-type="gasto">
+<td class="py-4 px-5 text-body-md font-body-md text-on-surface-variant whitespace-nowrap">08 Oct 2024</td>
+<td class="py-4 px-5">
+<div class="flex items-center gap-3">
+<div class="w-9 h-9 rounded-lg bg-surface-container-high border border-outline-variant flex items-center justify-center text-on-surface-variant shrink-0">
+<span class="material-symbols-outlined text-[18px]">medication</span>
+</div>
+<span class="text-title-md font-title-md text-on-surface">Farmacia</span>
+</div>
+</td>
+<td class="py-4 px-5 text-body-md font-body-md text-on-surface-variant">Salud</td>
+<td class="py-4 px-5 text-body-md font-body-md text-on-surface-variant">Tarjeta débito</td>
+<td class="py-4 px-5 text-body-sm font-body-sm text-on-surface-variant">—</td>
+<td class="py-4 px-5 text-right text-title-md font-title-md text-tertiary tabular-nums whitespace-nowrap">-$24.10</td>
+</tr>
+<!-- Row 8: Gasolina -->
+<tr class="transaction-row hover:bg-surface-container-high/50 transition-colors" data-tags="" data-type="gasto">
+<td class="py-4 px-5 text-body-md font-body-md text-on-surface-variant whitespace-nowrap">03 Oct 2024</td>
+<td class="py-4 px-5">
+<div class="flex items-center gap-3">
+<div class="w-9 h-9 rounded-lg bg-surface-container-high border border-outline-variant flex items-center justify-center text-on-surface-variant shrink-0">
+<span class="material-symbols-outlined text-[18px]">local_gas_station</span>
+</div>
+<span class="text-title-md font-title-md text-on-surface">Gasolina</span>
+</div>
+</td>
+<td class="py-4 px-5 text-body-md font-body-md text-on-surface-variant">Transporte</td>
+<td class="py-4 px-5 text-body-md font-body-md text-on-surface-variant">Tarjeta crédito</td>
+<td class="py-4 px-5 text-body-sm font-body-sm text-on-surface-variant">—</td>
+<td class="py-4 px-5 text-right text-title-md font-title-md text-tertiary tabular-nums whitespace-nowrap">-$48.00</td>
+</tr>
+</tbody>
+</table>
+</div>
+<!-- Empty State (Hidden by default) -->
+<div class="hidden py-12 px-6 text-center flex-col items-center justify-center gap-2" id="emptyState">
+<span class="material-symbols-outlined text-[36px] text-on-surface-variant">search_off</span>
+<p class="text-title-md font-title-md text-on-surface">No se encontraron movimientos</p>
+<p class="text-body-sm font-body-sm text-on-surface-variant">Intenta ajustar tu búsqueda o cambiar el filtro activo.</p>
+</div>
+</section>
+</main></div>
+<script src="js/utils.js"></script>
+<script src="js/store.js"></script>
+<script src="js/ui.js"></script>
+<script src="js/pdf.js"></script>
+<script src="js/app.js"></script>
+<script src="js/movimientos.js"></script>
+</body></html>
